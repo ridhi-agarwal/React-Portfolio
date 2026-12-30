@@ -1,0 +1,72 @@
+{
+  "$description": "Tier 2, Explore (dark). Lists every colour, plus only the other roles that differ. Anything missing is inherited from semantic.editorial.json.",
+  "$rules": [
+    "Lime is for headings, buttons, highlights and small accents, NOT long body text: bright text on dark glows.",
+    "Never use pure #000000 or #FFFFFF for text or page backgrounds.",
+    "color.border.subtle is decoration only. A control needs color.border.strong.",
+    "ill.* is for illustrations and exists only in this mode."
+  ],
+  "color": {
+    "bg": {
+      "canvas": "{color.neutral.950}",
+      "surface": "{color.neutral.925}",
+      "raised": "{color.neutral.850}",
+      "soft": "{color.neutral.850}"
+    },
+    "text": {
+      "primary": "{color.neutral.100}",
+      "secondary": "{color.neutral.400}",
+      "tertiary": "{color.neutral.450}"
+    },
+    "border": {
+      "subtle": "{color.neutral.800}",
+      "strong": "{color.neutral.500}"
+    },
+    "accent": {
+      "default": "{color.lime.300}",
+      "fill": "{color.lime.300}",
+      "fill-hover": "{color.lime.400}",
+      "on": "{color.neutral.950}",
+      "soft": "{color.lime.700 / 20%}"
+    },
+    "accent2": {
+      "default": "{color.sky.300}",
+      "soft": "{color.sky.700 / 25%}"
+    },
+    "focus": {
+      "ring": "{color.lime.300}"
+    }
+  },
+  "font": {
+    "heading": "{font.display}",
+    "label": "{font.mono}"
+  },
+  "weight": {
+    "heading": "{weight.extrabold}"
+  },
+  "case": {
+    "label": "{case.upper}"
+  },
+  "tracking": {
+    "label": "{tracking.label}"
+  },
+  "size": {
+    "body": "{size.18}"
+  },
+  "space": {
+    "inset-card": "{space.28}"
+  },
+  "radius": {
+    "card": "{radius.2xl}"
+  },
+  "shadow": {
+    "raised": "{shadow.none}"
+  },
+  "ill": {
+    "paper": "{color.neutral.100}",
+    "ink": "{color.neutral.900}",
+    "accent": "{color.lime.300}",
+    "accent2": "{color.sky.300}",
+    "muted": "{color.neutral.400}"
+  }
+}

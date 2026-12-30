@@ -4,21 +4,32 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "tokens:build": "node scripts/build-tokens.js",
+    "icons:build": "node scripts/build-icons.js",
+    "predev": "npm run tokens:build",
     "dev": "vite",
+    "prebuild": "npm run tokens:build && npm run lint:colors",
     "build": "vite build",
-    "lint": "eslint .",
+    "lint": "eslint . && npm run lint:colors",
+    "lint:colors": "node scripts/check-colors.js",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
     "@tailwindcss/vite": "^4.1.11",
+    "gsap": "^3.15.1",
+    "motion": "^15.0.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-icons": "^5.5.0",
-    "react-type-animation": "^3.2.0",
+    "react-router": "^8.5.5",
     "tailwindcss": "^4.1.11"
   },
   "devDependencies": {
     "@eslint/js": "^9.30.1",
+    "@fontsource/inter": "^6.0.1",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^4.6.0",
@@ -26,6 +37,10 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.3.0",
-    "vite": "^7.0.4"
+    "satori": "^0.67.2",
+    "sharp": "^0.35.6",
+    "vite": "^7.0.4",
+    "vite-imagetools": "^10.0.1",
+    "zod": "^4.6.7"
   }
 }

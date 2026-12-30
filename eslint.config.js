@@ -23,7 +23,21 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]' }],
     },
+  },
+  {
+    // Colours live in tokens/. scripts/check-colors.js applies the same rule to CSS and HTML.
+    files: ['src/**/*.{js,jsx}'],
+    rules: {
+      'no-restricted-syntax': ['error', ...['Literal[value', 'TemplateElement[value.raw', 'JSXText[value'].map((node) => ({
+        selector: `${node}=/(^|[^&\\w])#([\\da-f]{8}|[\\da-f]{6}|[\\da-f]{3,4})\\b/i]`,
+        message: 'Raw hex colour. Use a semantic or component token instead.',
+      }))],
+    },
+  },
+  {
+    files: ['scripts/**/*.js', '*.config.js'],
+    languageOptions: { globals: globals.node },
   },
 ])

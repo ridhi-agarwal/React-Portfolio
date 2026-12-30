@@ -1,0 +1,136 @@
+{
+  "$description": "Tier 2, Editorial (light, the default). Roles that point at primitives, never raw values.",
+  "$rules": [
+    "Lime is NEVER a text colour here: it is too light. Use color.accent.fill as a highlighter behind key words and metrics, and color.accent.default (olive) for links and text accents.",
+    "Never use pure #000000 or #FFFFFF for text or page backgrounds.",
+    "color.text.tertiary passes on canvas and surface, but not on bg.soft. Use text.secondary there.",
+    "color.border.subtle is decoration only. A control needs color.border.strong."
+  ],
+  "color": {
+    "bg": {
+      "canvas": "{color.neutral.25}",
+      "surface": "{color.neutral.0}",
+      "raised": "{color.neutral.0}",
+      "soft": "{color.neutral.50}"
+    },
+    "text": {
+      "primary": "{color.neutral.900}",
+      "secondary": "{color.neutral.600}",
+      "tertiary": "{color.neutral.500}"
+    },
+    "border": {
+      "subtle": "{color.neutral.100}",
+      "strong": "{color.neutral.500}"
+    },
+    "accent": {
+      "default": "{color.lime.700}",
+      "fill": "{color.lime.200}",
+      "fill-hover": "{color.lime.300}",
+      "on": "{color.neutral.900}",
+      "soft": "{color.lime.100}"
+    },
+    "accent2": {
+      "default": "{color.sky.600}",
+      "soft": "{color.sky.100}"
+    },
+    "focus": {
+      "ring": "{color.lime.700}"
+    }
+  },
+  "font": {
+    "body": "{font.sans}",
+    "heading": "{font.sans}",
+    "label": "{font.sans}"
+  },
+  "weight": {
+    "heading": "{weight.bold}",
+    "label": "{weight.medium}",
+    "control": "{weight.semibold}",
+    "metric": "{weight.extrabold}"
+  },
+  "case": {
+    "label": "{case.none}"
+  },
+  "tracking": {
+    "display": "{tracking.display}",
+    "heading": "{tracking.heading}",
+    "label": "{tracking.normal}"
+  },
+  "leading": {
+    "tight": "{leading.tight}",
+    "heading": "{leading.snug}",
+    "control": "{leading.normal}",
+    "body": "{leading.relaxed}"
+  },
+  "size": {
+    "caption": "{size.12}",
+    "small": "{size.14}",
+    "control": "{size.16}",
+    "body": "{size.17}",
+    "lead": "{size.20}",
+    "title": "{size.24}",
+    "subheading": "{size.32}",
+    "heading": "{size.heading}",
+    "display-lg": "{size.display-lg}",
+    "display-xl": "{size.display-xl}",
+    "metric": "{size.56}",
+    "loader": "{size.96}"
+  },
+  "measure": {
+    "prose": "{measure.text}"
+  },
+  "space": {
+    "inset-sm": "{space.4}",
+    "inset-md": "{space.16}",
+    "inset-control": "{space.20}",
+    "inset-card": "{space.24}",
+    "gap-text": "{space.16}",
+    "section-sm": "{space.64}",
+    "section": "{space.96}"
+  },
+  "control": {
+    "sm": "{control.36}",
+    "md": "{control.44}"
+  },
+  "line": {
+    "thin": "{line.1}",
+    "control": "{line.1-5}",
+    "strong": "{line.2}",
+    "offset": "{line.3}"
+  },
+  "radius": {
+    "card": "{radius.xl}",
+    "control": "{radius.full}",
+    "panel": "{radius.3xl}",
+    "media": "{radius.lg}",
+    "highlight": "{radius.xs}",
+    "small": "{radius.sm}"
+  },
+  "shadow": {
+    "raised": "{shadow.md}"
+  },
+  "duration": {
+    "instant": "{duration.instant}",
+    "fast": "{duration.fast}",
+    "base": "{duration.base}",
+    "slow": "{duration.slow}",
+    "beat": "{duration.beat}",
+    "transition": "{duration.transition}",
+    "loader-max": "{duration.loader-max}"
+  },
+  "easing": {
+    "out": "{easing.out}",
+    "standard": "{easing.standard}",
+    "in": "{easing.in}",
+    "settle": "{easing.settle}",
+    "linear": "{easing.linear}"
+  },
+  "z": {
+    "base": "{z.base}",
+    "sticky": "{z.sticky}",
+    "overlay": "{z.overlay}",
+    "modal": "{z.modal}",
+    "transition": "{z.transition}",
+    "loader": "{z.loader}"
+  }
+}

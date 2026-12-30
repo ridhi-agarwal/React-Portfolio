@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/resume", "destination": "/resume.pdf", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

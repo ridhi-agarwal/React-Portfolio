@@ -1,0 +1,165 @@
+{
+  "$description": "Tier 3: component values that point at semantic tokens. Where the modes differ, a value is written as { \"editorial\": ..., \"explore\": ... }. CSS keywords such as transparent and dashed are allowed.",
+  "btn": {
+    "height": "{control.md}",
+    "padding-x": "{space.inset-control}",
+    "radius": "{radius.control}",
+    "font": "{font.body}",
+    "weight": "{weight.control}",
+    "size": "{size.control}",
+    "duration": "{duration.fast}",
+    "easing": "{easing.out}",
+    "primary-bg": "{color.accent.fill}",
+    "primary-bg-hover": "{color.accent.fill-hover}",
+    "primary-text": "{color.accent.on}",
+    "secondary-bg": "transparent",
+    "secondary-bg-hover": "{color.bg.soft}",
+    "secondary-border-width": "{line.control}",
+    "secondary-border": "{color.border.strong}",
+    "secondary-text": "{color.text.primary}"
+  },
+  "toggle": {
+    "bg": "{color.bg.soft}",
+    "height": "{control.md}",
+    "radius": "{radius.control}",
+    "padding": "{space.inset-sm}",
+    "active-bg": "{color.text.primary}",
+    "active-text": "{color.bg.canvas}",
+    "text": "{color.text.secondary}"
+  },
+  "card": {
+    "bg": "{color.bg.surface}",
+    "border-width": "{line.thin}",
+    "border": "{color.border.subtle}",
+    "radius": "{radius.card}",
+    "shadow": "{shadow.raised}",
+    "padding": "{space.inset-card}"
+  },
+  "callout": {
+    "radius": "{radius.card}",
+    "padding": "{space.inset-control}",
+    "border-width": "{line.control}",
+    "label-size": "{size.caption}",
+    "constraint": {
+      "tag": "{color.text.secondary}",
+      "border": "{color.border.strong}"
+    },
+    "tradeoff": {
+      "tag": "{color.accent.default}",
+      "border": "{color.accent.default}"
+    },
+    "decision": {
+      "tag": "{color.accent2.default}",
+      "border": "{color.accent2.default}"
+    },
+    "alternatives": {
+      "tag": "{color.text.secondary}",
+      "border": "{color.border.strong}",
+      "border-style": "dashed"
+    }
+  },
+  "metric": {
+    "font": "{font.heading}",
+    "size": "{size.metric}",
+    "weight": "{weight.metric}",
+    "text": {
+      "editorial": "{color.text.primary}",
+      "explore": "{color.accent.default}"
+    },
+    "highlight": {
+      "editorial": "{color.accent.fill}",
+      "explore": "transparent"
+    },
+    "label-font": "{font.body}",
+    "label-size": "{size.control}",
+    "label-text": "{color.text.secondary}",
+    "gap": "{space.inset-md}"
+  },
+  "chip": {
+    "height": "{control.sm}",
+    "hit-height": "{control.md}",
+    "radius": "{radius.control}",
+    "padding-x": "{space.inset-md}",
+    "border": "{color.border.subtle}",
+    "text": "{color.text.primary}",
+    "active-bg": "{color.text.primary}",
+    "active-text": "{color.bg.canvas}"
+  },
+  "label": {
+    "font": "{font.label}",
+    "weight": "{weight.label}",
+    "size": "{size.small}",
+    "size-small": "{size.caption}",
+    "tracking": "{tracking.label}",
+    "case": "{case.label}",
+    "text": {
+      "editorial": "{color.text.secondary}",
+      "explore": "{color.accent.default}"
+    }
+  },
+  "link": {
+    "text": "{color.accent.default}",
+    "offset": "{line.offset}",
+    "thickness": "{line.control}",
+    "thickness-hover": "{line.strong}"
+  },
+  "highlight": {
+    "radius": "{radius.highlight}",
+    "bg": {
+      "editorial": "{color.accent.fill}",
+      "explore": "transparent"
+    },
+    "text": {
+      "editorial": "{color.accent.on}",
+      "explore": "{color.accent.default}"
+    }
+  },
+  "title": {
+    "text": {
+      "editorial": "{color.text.primary}",
+      "explore": "{color.accent.default}"
+    }
+  },
+  "strip": {
+    "$description": "The short version: the one panel that stands out from the page.",
+    "bg": {
+      "editorial": "{color.text.primary}",
+      "explore": "{color.bg.soft}"
+    },
+    "text": {
+      "editorial": "{color.bg.canvas}",
+      "explore": "{color.text.primary}"
+    },
+    "label": {
+      "editorial": "{color.accent.fill}",
+      "explore": "{color.accent.default}"
+    }
+  },
+  "prose": {
+    "measure": "{measure.prose}",
+    "size": "{size.body}",
+    "leading": "{leading.body}",
+    "gap": "{space.gap-text}"
+  },
+  "section": {
+    "gap": "{space.section}",
+    "gap-mobile": "{space.section-sm}"
+  },
+  "loader": {
+    "font": "{font.heading}",
+    "size": "{size.loader}",
+    "weight": "{weight.metric}",
+    "text": {
+      "explore": "{ill.accent}"
+    },
+    "beat": "{duration.beat}",
+    "max": "{duration.loader-max}"
+  },
+  "toss": {
+    "$description": "The racket-toss page transition.",
+    "total": "{duration.transition}",
+    "swing": "{duration.fast}",
+    "flight": "{duration.beat}",
+    "reveal": "{duration.fast}"
+  }
+}

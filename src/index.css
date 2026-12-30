@@ -1,4 +1,139 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "./styles/tokens.css";
+@import "./styles/components.css";
+
+/* motion-full: applies unless the visitor wants less motion. */
+@custom-variant motion-full ([data-motion="full"] &);
+
+@layer base {
+  p, li, dt, dd, figcaption, blockquote { overflow-wrap: anywhere; }
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading);
+    line-height: var(--leading-heading);
+    text-wrap: balance;
+    /* A very long word breaks instead of pushing the page wider. */
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    color: var(--title-text);
+    font-size: var(--size-display-xl);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-tight);
+  }
+  h2 { font-size: var(--size-heading); }
+  h3 { font-size: var(--size-title); }
+}
+
+/* Skim closes these. Visibility also takes the hidden content away from keyboards and screen readers. */
+.collapsible {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--duration-slow) var(--easing-out), visibility var(--duration-slow);
+}
+.collapsible > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.collapsible[data-collapsed="true"] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+/* The page behind an open experiment stays where it is. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* Explore home: gentle loops. They stop with reduced motion. src/explore/home sets the variables. */
+@keyframes breathe {
+  to { transform: scale(1.015); }
+}
+@keyframes drift {
+  33% { transform: translate(var(--drift-x), calc(var(--drift-y) * -0.5)) rotate(3deg); }
+  66% { transform: translate(calc(var(--drift-x) * -0.6), var(--drift-y)) rotate(-3deg); }
+}
+@keyframes draw-down {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+[data-motion="full"] {
+  .breathe { animation: breathe 3s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  .drift { animation: drift var(--drift-time) ease-in-out infinite; }
+  .draw-down { animation: draw-down 2.4s ease-in-out infinite; }
+}
+
+/* Movements inside an illustration, once. Illustration.jsx adds the class, once the page is on screen. */
+@keyframes wave {
+  25%, 75% { transform: rotate(-24deg); }
+  50% { transform: rotate(14deg); }
+}
+/* The hand turns around the bottom left of its group, where the elbow is. */
+.wave [data-part="hand"] {
+  animation: wave 1s var(--easing-standard) 0.6s 1;
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+}
+@keyframes bounce {
+  0%, 60%, 100% { transform: none; animation-timing-function: var(--easing-out); }
+  30% { transform: translateY(-22px) rotate(-5deg); animation-timing-function: var(--easing-in); }
+  80% { transform: translateY(-6px); animation-timing-function: var(--easing-in); }
+}
+.bounce [data-part="shuttle"] {
+  animation: bounce 0.8s 0.6s 1;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* Ingredients fly out of a card's corner, once per hover. */
+@keyframes sprinkle {
+  0% { opacity: 0; transform: scale(0.4); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--fly-x), var(--fly-y)) rotate(var(--fly-turn)); }
+}
+[data-motion="full"] .group:is(:hover, :has(a:focus-visible)) .sprinkle {
+  animation: sprinkle var(--duration-slow) var(--easing-out);
+}
+
+/* Playground cards without a preview video. The class is only added in Explore. */
+@keyframes simmer {
+  from { transform: rotate(-3deg) scale(1.03); }
+  to { transform: rotate(3deg) scale(1.08); }
+}
+.group:hover .micro,
+.group:focus-within .micro {
+  animation: simmer var(--duration-transition) ease-in-out infinite alternate;
+}
+
+/* Mode switch: both snapshots stay solid while revealFrom.js grows the new one. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Explore's page wipe: the colour between the old page and the new one. See src/explore/wipe.js. */
+[data-route="wipe"]::view-transition {
+  background: var(--color-accent-fill);
+}
+
+/* Section links stop below the sticky header. */
+html {
+  scroll-padding-top: 5rem;
+}
+
 @keyframes scroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }

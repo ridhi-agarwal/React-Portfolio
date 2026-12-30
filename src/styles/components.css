@@ -1,0 +1,259 @@
+/* Shared component styles. Values come from tokens/components.json. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--btn-height);
+    padding-inline: var(--btn-padding-x);
+    border: var(--btn-secondary-border-width) solid transparent;
+    border-radius: var(--btn-radius);
+    font-family: var(--btn-font);
+    font-size: var(--btn-size);
+    font-weight: var(--btn-weight);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--btn-duration) var(--btn-easing);
+  }
+  .btn-primary {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    &:hover, &[data-hover] { background: var(--btn-primary-bg-hover); }
+  }
+  .btn-secondary {
+    background: var(--btn-secondary-bg);
+    border-color: var(--btn-secondary-border);
+    color: var(--btn-secondary-text);
+    &:hover, &[data-hover] { background: var(--btn-secondary-bg-hover); }
+    &[aria-pressed="true"] {
+      background: var(--btn-primary-bg);
+      border-color: transparent;
+      color: var(--btn-primary-text);
+    }
+  }
+
+  /* The buttons fill the track's height, so each one is still a 44px target. */
+  .toggle {
+    display: flex;
+    height: var(--toggle-height);
+    border-radius: var(--toggle-radius);
+    background: var(--toggle-bg);
+  }
+  .toggle > button {
+    position: relative;
+    isolation: isolate;
+    padding-inline: calc(var(--toggle-padding) * 3);
+    border-radius: var(--toggle-radius);
+    color: var(--toggle-text);
+    font-size: var(--size-small);
+    font-weight: var(--btn-weight);
+    cursor: pointer;
+    &:hover { color: var(--color-text-primary); }
+    &[aria-pressed="true"] { color: var(--toggle-active-text); }
+    &[aria-pressed="true"]::before {
+      content: "";
+      position: absolute;
+      inset: var(--toggle-padding);
+      z-index: -1;
+      border-radius: inherit;
+      background: var(--toggle-active-bg);
+    }
+  }
+
+  /* A small track with a dot. The whole row is the 44px target. */
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--btn-height);
+    font-size: var(--size-small);
+    line-height: var(--leading-tight);
+    text-align: start;
+    cursor: pointer;
+  }
+  .switch-track {
+    flex: none;
+    width: 2.25rem;
+    height: 1.25rem;
+    padding: 0.1875rem;
+    border: var(--line-control) solid var(--color-border-strong);
+    border-radius: var(--radius-control);
+    &::before {
+      content: "";
+      display: block;
+      height: 100%;
+      aspect-ratio: 1;
+      border-radius: inherit;
+      background: var(--color-border-strong);
+      transition: transform var(--duration-fast) var(--easing-out);
+    }
+  }
+  .switch[aria-checked="true"] .switch-track {
+    border-color: var(--color-accent-fill);
+    background: var(--color-accent-fill);
+    &::before { background: var(--color-accent-on); transform: translateX(1rem); }
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-md);
+    text-underline-offset: 0.4em;
+    &:hover { text-decoration: underline; text-decoration-color: var(--color-border-strong); }
+    &[aria-current] {
+      text-decoration: underline;
+      text-decoration-color: var(--color-accent-default);
+      text-decoration-thickness: var(--line-strong);
+    }
+  }
+
+  .card {
+    border: var(--card-border-width) solid var(--card-border);
+    border-radius: var(--card-radius);
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+  }
+  .card-body {
+    padding: var(--card-padding);
+  }
+
+  .callout {
+    --tag: var(--callout-constraint-tag);
+    padding: var(--callout-padding);
+    border: var(--callout-border-width) solid var(--callout-constraint-border);
+    border-radius: var(--callout-radius);
+  }
+  .callout-tradeoff { --tag: var(--callout-tradeoff-tag); border-color: var(--callout-tradeoff-border); }
+  .callout-decision { --tag: var(--callout-decision-tag); border-color: var(--callout-decision-border); }
+  .callout-alternatives {
+    --tag: var(--callout-alternatives-tag);
+    border-color: var(--callout-alternatives-border);
+    border-style: var(--callout-alternatives-border-style);
+  }
+  .callout .callout-tag { color: var(--tag); font-size: var(--callout-label-size); }
+
+  .metric { display: grid; gap: var(--metric-gap); align-content: start; }
+  .metric-value {
+    font-family: var(--metric-font);
+    font-size: var(--metric-size);
+    font-weight: var(--metric-weight);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-heading);
+    color: var(--metric-text);
+  }
+  .metric-value > span { background: linear-gradient(transparent 55%, var(--metric-highlight) 55% 92%, transparent 92%); }
+  .metric-label { font-family: var(--metric-label-font); font-size: var(--metric-label-size); color: var(--metric-label-text); text-wrap: balance; }
+
+  /* 36px tall to look at, 44px tall to press. */
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: var(--chip-height);
+    padding-inline: var(--chip-padding-x);
+    border: var(--line-thin) solid var(--chip-border);
+    border-radius: var(--chip-radius);
+    color: var(--chip-text);
+    font-size: var(--size-small);
+    font-weight: var(--btn-weight);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--easing-out);
+    &::after { content: ""; position: absolute; inset-inline: 0; top: 50%; height: var(--chip-hit-height); translate: 0 -50%; }
+    &:hover { background: var(--color-bg-soft); }
+    &[aria-pressed="true"] { border-color: transparent; background: var(--chip-active-bg); color: var(--chip-active-text); }
+  }
+
+  /* The before and after slider. The real control is invisible and lies over the pictures.
+     It sticks out by half a thumb on each side, so the middle of the thumb is always on the line. */
+  .compare input {
+    --thumb: 44px;
+    position: absolute;
+    top: 0;
+    left: calc(var(--thumb) / -2);
+    width: calc(100% + var(--thumb));
+    height: 100%;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    outline: none;
+    cursor: ew-resize;
+    touch-action: pan-y; /* a finger can still scroll the page */
+  }
+  .compare input::-webkit-slider-runnable-track { height: 100%; }
+  .compare input::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: 100%; }
+  .compare input::-moz-range-thumb { width: var(--thumb); height: 100%; border: 0; border-radius: 0; background: transparent; }
+
+  .illustration { display: block; }
+  .illustration > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  /* Stands in for an illustration that has no file yet. */
+  .illustration-missing {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: var(--radius-media);
+    background: var(--color-bg-soft);
+    color: var(--color-text-secondary);
+    font-family: var(--font-label);
+    font-size: var(--size-caption);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* Looks like a chip, but only for reading. */
+  .tag {
+    display: inline-block;
+    padding: 0.375rem var(--chip-padding-x);
+    border: var(--line-thin) solid var(--chip-border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg-surface);
+    font-size: var(--size-small);
+  }
+
+  .label {
+    font-family: var(--label-font);
+    font-size: var(--label-size);
+    font-weight: var(--label-weight);
+    letter-spacing: var(--label-tracking);
+    text-transform: var(--label-case);
+    color: var(--label-text);
+  }
+  .label-small { font-size: var(--label-size-small); }
+
+  .link {
+    color: var(--link-text);
+    text-decoration: underline;
+    text-decoration-thickness: var(--link-thickness);
+    text-underline-offset: var(--link-offset);
+    &:hover, &[data-hover] { text-decoration-thickness: var(--link-thickness-hover); }
+  }
+
+  /* Editorial: a highlighter behind the words. Explore: lime words. */
+  .highlight {
+    padding-inline: 0.15em;
+    border-radius: var(--highlight-radius);
+    background: var(--highlight-bg);
+    color: var(--highlight-text);
+    box-decoration-break: clone;
+  }
+
+  .loader-count {
+    font-family: var(--loader-font);
+    font-size: var(--loader-size);
+    font-weight: var(--loader-weight);
+    line-height: var(--leading-tight);
+    color: var(--loader-text);
+  }
+
+  .strip { border-radius: var(--radius-card); background: var(--strip-bg); color: var(--strip-text); }
+  .strip .label { color: var(--strip-label); }
+
+  .prose {
+    max-width: var(--prose-measure);
+    font-size: var(--prose-size);
+    line-height: var(--prose-leading);
+    text-wrap: pretty;
+    > * + * { margin-top: var(--prose-gap); }
+  }
+}
