@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g id="court" stroke="var(--ill-paper)" stroke-width="5">
+    <path d="M4 164h146L92 84H4" />
+    <path d="M4 146h133M122 164 64 84" stroke-width="3" />
+  </g>
+  <path id="flight" d="M34 58C84 6 176 4 214 78" stroke="var(--ill-muted)" stroke-dasharray="1 9" />
+  <g id="shuttle">
+    <path d="M202 146 264 92l24 14 6 32-80 26z" fill="var(--ill-paper)" stroke="var(--ill-ink)" />
+    <path d="m208 150 66-52M211 155l75-26M234 120l14 34M252 104l20 42" stroke="var(--ill-ink)" />
+    <path d="m202 144-10 2a11 11 0 0 0 6 21l18-3z" fill="var(--ill-accent)" stroke="var(--ill-ink)" />
+  </g>
+</svg>

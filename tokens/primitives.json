@@ -1,0 +1,49 @@
+{
+  "$description": "Tier 1, Base: raw values only, shared by every product. Apps never use these directly. px values are plain numbers.",
+  "color": {
+    "neutral": {
+      "0": "#FFFFFF", "25": "#FAF8F4", "50": "#F2EEE7", "100": "#E8E3D9", "200": "#D9D3C7", "300": "#C9C2B6",
+      "400": "#A39D90", "450": "#8A8478", "500": "#736D63", "600": "#5F5A51", "700": "#45413A", "800": "#2A2825",
+      "850": "#24221F", "900": "#1F1D1B", "925": "#1C1B19", "950": "#141312"
+    },
+    "lime": { "100": "#EEF5D6", "200": "#DCEAA8", "300": "#C5E384", "400": "#B8D982", "600": "#6E8F2E", "700": "#4F6B1F" },
+    "sky": { "100": "#E3ECF6", "300": "#9DB8D9", "600": "#3F6A94", "700": "#2F5274" }
+  },
+  "font": {
+    "$description": "The Variable names are what Fontsource calls its self-hosted files.",
+    "sans": "\"Inter Variable\", \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "display": "\"Bricolage Grotesque Variable\", \"Bricolage Grotesque\", \"Inter Variable\", \"Inter\", sans-serif",
+    "mono": "\"IBM Plex Mono\", ui-monospace, monospace"
+  },
+  "size": {
+    "12": 12, "14": 14, "16": 16, "17": 17, "18": 18, "20": 20, "24": 24, "32": 32, "40": 40, "56": 56, "72": 72, "96": 96,
+    "display-xl": "clamp(48px, 7vw, 96px)",
+    "display-lg": "clamp(36px, 5vw, 56px)",
+    "heading": "clamp(28px, 3.2vw, 40px)"
+  },
+  "weight": { "regular": "400", "medium": "500", "semibold": "600", "bold": "700", "extrabold": "800" },
+  "leading": { "tight": "1", "snug": "1.2", "normal": "1.5", "relaxed": "1.6" },
+  "tracking": { "display": "-0.03em", "heading": "-0.02em", "normal": "0em", "label": "0.08em" },
+  "case": { "none": "none", "upper": "uppercase" },
+  "measure": { "text": "66ch" },
+  "space": { "0": 0, "4": 4, "8": 8, "12": 12, "16": 16, "20": 20, "24": 24, "28": 28, "32": 32, "40": 40, "48": 48, "64": 64, "96": 96, "128": 128 },
+  "control": { "36": 36, "44": 44 },
+  "line": { "1": 1, "1-5": 1.5, "2": 2, "3": 3 },
+  "radius": { "none": 0, "xs": 2, "sm": 4, "md": 8, "lg": 12, "xl": 16, "2xl": 20, "3xl": 28, "full": 9999 },
+  "shadow": {
+    "none": "none",
+    "sm": "0 1px 2px rgb(31 29 27 / 0.05)",
+    "md": "0 1px 2px rgb(31 29 27 / 0.05), 0 6px 16px rgb(31 29 27 / 0.06)"
+  },
+  "duration": { "$unit": "ms", "instant": 100, "fast": 150, "base": 250, "slow": 400, "beat": 450, "transition": 750, "loader-max": 2500 },
+  "easing": {
+    "$description": "out: the default. in: exits only. settle: illustrations only, never UI controls. linear: scroll-scrubbed animation only.",
+    "out": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "standard": "cubic-bezier(0.2, 0, 0, 1)",
+    "in": "cubic-bezier(0.4, 0, 1, 1)",
+    "settle": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "linear": "linear"
+  },
+  "breakpoint": { "sm": 360, "md": 768, "lg": 1024, "xl": 1280, "2xl": 1440 },
+  "z": { "$unit": "", "base": 0, "sticky": 10, "overlay": 50, "modal": 100, "transition": 200, "loader": 300 }
+}

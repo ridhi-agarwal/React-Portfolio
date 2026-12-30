@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 104c26 8 44-2 40-16s-22-8-16 4 34 8 52-14" stroke="var(--ill-muted)" stroke-dasharray="1 8" />
+  <path d="M150 14 92 50l16 10 6 22 36-68Z" fill="var(--ill-accent)" stroke="var(--ill-accent)" />
+  <path d="m150 14-42 46" stroke="var(--ill-ink)" />
+</svg>
