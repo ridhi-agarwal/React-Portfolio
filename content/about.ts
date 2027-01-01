@@ -38,7 +38,7 @@ export default {
   ],
   skills: {
     design: ['User flows', 'High-fidelity design', 'Prototypes', 'Usability audits'],
-    product: ['User research', '[Product skill]', '[Product skill two]'],
+    product: ['User research', 'Journey mapping', 'Usability testing'],
     build: ['HTML', 'CSS', 'JavaScript', 'React', 'AI coding tools'],
   },
   education: [

@@ -15,8 +15,8 @@ export default {
   audience: 'Shopkeepers',
   timeline: '5–6 weeks',
   team: [
-    { name: 'Me', role: 'UX/UI designer', ingredient: 'lemon' },
-    { name: 'My father', role: 'runs the shop', ingredient: 'ginger' },
+    { name: 'Me', role: 'UX/UI designer' },
+    { name: 'My father', role: 'runs the shop' },
   ],
   problem: 'Ledger apps ask a busy shopkeeper to type, which is more work than paper.',
   constraints: ['It can’t be more work than paper', 'A shop runs on credit, not just cash', 'Android, in Hindi, English or Hinglish'],
@@ -106,9 +106,9 @@ export default {
     },
   ],
   outcomes: [
+    { value: '4 colours', label: 'so money in, money out, owed and owing never look alike' },
     { value: '[X sec]', label: 'to record a sale by voice, compared with his register' },
     { value: '[N of 5]', label: 'shopkeepers who recorded a credit sale without help' },
-    { value: '[X/5]', label: 'how easy they found it' },
   ],
   quote: { text: '[What your father said after trying it.]', author: 'My father', role: 'runs the shop' },
   learnings: [

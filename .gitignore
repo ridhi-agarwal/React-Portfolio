@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Working files, kept out of the public repo: some recordings show personal details
+/wireframe/

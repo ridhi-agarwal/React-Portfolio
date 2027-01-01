@@ -59,8 +59,9 @@ Values live in `tokens/*.json`. This file records the decisions behind them. Bro
 
 - One page, two versions of the same content. `HomePage.jsx` picks `components/home/EditorialHome.jsx` or `explore/home/ExploreHome.jsx`.
 - Editorial is for scanning in 30 seconds: one stacked card per project, with its first outcome highlighted. The only motion is the card hover. The highlighter also marks `site.highlight` in the headline, and nothing else.
-- Explore uses the cooking theme: "Today's menu", "Serves:" with who the product is for, and ingredients flying out of a card, starting with the team's own.
-- Explore order: loader, hero with floating objects, menu, "Off the clock", latest experiments. Floating objects jump to their station card, which links to that station in the playground.
+- No cooking theme anywhere: the user asked for it to go. Explore's work section is "Selected work", with "For:" and who the product is for.
+- The first screen in both modes says who, what (product designer) and links to the work and to contact. Contact jumps to the footer.
+- Explore order: loader, hero, selected work. "Off the clock" (the hobby cards) is hidden by `SHOW_HOBBIES` in `explore/home/ExploreHome.jsx`; the hobbies still show on About. The hero's figure and floating objects are hidden by `SHOW_DRAWING` in `explore/home/Hero.jsx`.
 - The loader (`explore/Loader.jsx`) plays once per browser session, on whichever page someone first enters Explore. `useEffects()` stays null until it leaves, so nothing animates behind it.
 
 ## About
@@ -73,7 +74,7 @@ Values live in `tokens/*.json`. This file records the decisions behind them. Bro
 ## Case studies
 
 - `src/components/work/CaseStudy.jsx` lays every one out.
-- Plain headings, never cooking terms: Research, Problem, Design, Testing, Result, then Decisions, Impact and What I learned. The cooking theme belongs to the playground only. Step summaries don't repeat the step's name.
+- Plain headings, never cooking terms: Research, Problem, Design, Testing, Result, then Decisions, Impact and What I learned. Step summaries don't repeat the step's name.
 - Each decision shows three `callout` boxes: what I chose, the trade-off, and what else was considered.
 - Before and after of the same screen is one slider (`BeforeAfter`), not two stacked pictures. In content, `media` takes `{ before, after }`. Both pictures need the same shape.
 - A step's `detail` mixes paragraphs and `{ title, text }` points, each with its own small heading. Keep a point to one to three sentences.
@@ -93,6 +94,8 @@ Values live in `tokens/*.json`. This file records the decisions behind them. Bro
 - Animate only transform and opacity, once per page view. Render the finished state, and let an effect move the element just before it animates. Never start hidden in CSS.
 
 ## Playground
+
+- Hidden for now by `SHOW_PLAYGROUND` in `src/lib/content.js`: its addresses show the 404 page, and nothing links to it. Hobby cards are plain cards while it's hidden. It still says "Test Kitchen" inside, so rename it before bringing it back.
 
 - Live experiments are components in `src/experiments/`, loaded only when opened.
 - `/playground/<slug>` opens as a full-screen modal over the grid in Explore, and as its own page in Editorial.

@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path fill="var(--ill-paper)" d="M29 6h6c0 11 19 16 19 32 0 11-9 18-22 18S10 49 10 38C10 22 29 17 29 6Z" />
-  <path stroke="var(--ill-ink)" d="M32 24v31M23 29c-4 8-3 18 2 25M41 29c4 8 3 18-2 25" />
-</svg>

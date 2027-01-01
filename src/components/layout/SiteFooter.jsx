@@ -20,7 +20,7 @@ function SiteFooter() {
           </div>
           {explore && <explore.Illustration name="paper-plane" className="h-24 w-32 shrink-0 md:h-30 md:w-40" />}
         </div>
-        <p className="mt-6 text-secondary"><Fill>{site.location}</Fill>. <Fill>{site.availability}</Fill></p>
+        <p className="mt-6 text-secondary"><Fill>{site.availability}</Fill></p>
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-small text-secondary">
           <ul role="list" className="flex flex-wrap gap-x-6">

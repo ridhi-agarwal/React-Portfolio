@@ -21,9 +21,9 @@ export default {
   audience: 'Marketing teams',
   timeline: 'Since Nov 2026, ongoing',
   team: [
-    { name: 'Me', role: 'design and front-end build', ingredient: 'lemon' },
-    { name: 'Pranshu Sharma', role: 'new app sidebar and page banner', ingredient: 'onion' },
-    { name: 'Taniya Sumbul', role: 'many of the search features and the Meta connections', ingredient: 'chilli' },
+    { name: 'Me', role: 'design and front-end build' },
+    { name: 'Pranshu Sharma', role: 'new app sidebar and page banner' },
+    { name: 'Taniya Sumbul', role: 'many of the search features and the Meta connections' },
   ],
   problem: 'About thirty tools shared one sidebar column, and a new email could go to the wrong people.',
   constraints: ['Interface only', 'No API or database changes', 'Old links had to keep working'],

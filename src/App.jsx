@@ -7,6 +7,7 @@ import CaseStudyPage from './pages/CaseStudyPage'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
 import PlaygroundPage from './pages/PlaygroundPage'
+import { SHOW_PLAYGROUND } from './lib/content'
 import { useArrival } from './routing/useArrival'
 import { usePageMeta } from './routing/usePageMeta'
 import { pageKeyOf, useRoutedLocation } from './routing/useRoutedLocation'
@@ -41,7 +42,7 @@ function Site() {
         <Routes location={location} key={pageKey}>
           <Route path="/" element={<HomePage />} />
           <Route path="/work/:slug" element={<CaseStudyPage />} />
-          <Route path="/playground/:slug?" element={<PlaygroundPage />} />
+          {SHOW_PLAYGROUND && <Route path="/playground/:slug?" element={<PlaygroundPage />} />}
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

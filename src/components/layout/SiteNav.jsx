@@ -1,9 +1,10 @@
 import { Link, useLocation } from 'react-router'
+import { SHOW_PLAYGROUND } from '../../lib/content'
 import ResumeLink from './ResumeLink'
 
 const LINKS = [
   ['Work', '/#work', '/work/'],
-  ['Playground', '/playground', '/playground'],
+  ...(SHOW_PLAYGROUND ? [['Playground', '/playground', '/playground']] : []),
   ['About', '/about', '/about'],
 ]
 

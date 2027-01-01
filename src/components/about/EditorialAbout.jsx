@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { about, hobbies, yearsOf } from '../../lib/content'
+import { about, hobbies, yearsOf, SHOW_PLAYGROUND } from '../../lib/content'
 import Fill from '../Fill'
 import PageContainer from '../layout/PageContainer'
 import ResumeLink from '../layout/ResumeLink'
@@ -77,7 +77,7 @@ function EditorialAbout() {
 
       <Section id="outside" title="Outside work">
         <p className="max-w-measure">I spend my free time on {hobbyList}.</p>
-        <Link to="/playground" className={`${LINK} mt-2`}>See what I make for fun in the Test Kitchen&nbsp;→</Link>
+        {SHOW_PLAYGROUND && <Link to="/playground" className={`${LINK} mt-2`}>See what I make for fun in the Test Kitchen&nbsp;→</Link>}
       </Section>
     </PageContainer>
   )

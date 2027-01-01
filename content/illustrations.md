@@ -31,23 +31,6 @@ These float around you at the top of Home. The whole drawing moves, so none need
 | `sneakers` | Square |
 | `compass` | Square |
 
-## Ingredients
-
-These are scattered around a project card on Home when it is pointed at or focused. The whole drawing moves, so none need groups.
-
-| Name | Shape | Project cards |
-| --- | --- | --- |
-| `lemon` (you) | Square | All three |
-| `onion` | Square | OmniChan |
-| `chilli` | Square | OmniChan |
-| `ginger` | Square | EasyLedger |
-| `tomato` | Square | All three |
-| `coriander` | Square | EasyLedger, Urban Company |
-| `garlic` | Square | Urban Company |
-| `potato` | Square | None yet. It is a spare for a future project |
-
-Each project's team picks its own ingredients in `content/work/`. To add a new one, add its name to `INGREDIENTS` in `content/schema.ts` and save its drawing under the same name.
-
 ## Tools
 
 "What I bring to the table" on About. Each one draws itself as it scrolls in.
