@@ -7,6 +7,7 @@ Design skills overlap, so this project keeps a small set. Each has one job:
 | Designing or restyling UI | `frontend-design` | Taste: visual direction, fonts, color, layout, copy |
 | Extending existing UI | `interface-design` | Consistency: tokens, spacing, states, reuse. Record decisions in `.interface-design/system.md` and read that file first if it exists |
 | Before shipping UI changes | `web-design-guidelines` | Check: accessibility, focus, motion, performance |
+| Planning pages or case studies | `interactive-portfolio` | Checklist: what a portfolio must say and link to. Not for style, and never invent numbers to show impact |
 
 - When they disagree on style (fonts, color, label or heading case), `frontend-design` wins, except where `.interface-design/system.md` already records a decision.
 - `interface-design` is written for product UI, not marketing pages. Use it here for consistency only, not for visual direction.

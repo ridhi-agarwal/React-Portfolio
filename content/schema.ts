@@ -25,7 +25,6 @@ const comparison = z.strictObject({ before: image, after: image })
 /** One finding or idea inside a step, under its own small heading. */
 const point = z.strictObject({ title: text, text })
 
-export const INGREDIENTS = ['onion', 'chilli', 'tomato', 'lemon', 'garlic', 'ginger', 'coriander', 'potato'] as const
 export const STATIONS = ['Studio', 'Kitchen', 'Court', 'Floor', 'Trail', 'Lab'] as const
 
 export const siteSchema = z.strictObject({
@@ -49,11 +48,11 @@ export const caseStudySchema = z.strictObject({
   category: z.enum(['Product design', 'Product management', 'Build']),
   year: text,
   role: text,
-  /** Who the product is for. "Serves:" on the Explore home page. */
+  /** Who the product is for. "For:" on the Explore home page. */
   audience: text,
   timeline: text,
-  /** ingredient is who they are in the Explore illustrations: it flies out of the project's card on the home page. Never use photos of teammates. */
-  team: z.array(z.strictObject({ name: text, role: text, ingredient: z.enum(INGREDIENTS) })).min(1),
+  /** Never use photos of teammates. */
+  team: z.array(z.strictObject({ name: text, role: text })).min(1),
   problem: text,
   constraints: z.array(text).min(1),
   decisions: z.array(z.strictObject({ title: text, tradeoff: text, chosen: text, alternatives: z.array(text).min(1) })).min(1),

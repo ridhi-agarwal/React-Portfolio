@@ -2,6 +2,9 @@
 import about from '../../content/about'
 import site from '../../content/site'
 
+// Hides the playground: its pages, every link to it and its place in the sitemap. Set it to true to bring them all back.
+export const SHOW_PLAYGROUND = false
+
 const STATUS_ORDER = ['fresh', 'simmering', 'archived']
 
 const load = (files) => Object.values(files)

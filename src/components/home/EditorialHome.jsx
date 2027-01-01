@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { about, featuredWork, site, yearsOf } from '../../lib/content'
+import { about, featuredWork, SHOW_PLAYGROUND, site, yearsOf } from '../../lib/content'
 import Fill from '../Fill'
 import PageContainer from '../layout/PageContainer'
 import ResumeLink from '../layout/ResumeLink'
@@ -23,6 +23,7 @@ function EditorialHome() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/#work" className="btn btn-primary">View work</Link>
           <ResumeLink className="btn btn-secondary">Résumé</ResumeLink>
+          <Link to="/#contact" className="btn btn-secondary">Contact</Link>
         </div>
       </section>
 
@@ -53,7 +54,7 @@ function EditorialHome() {
         <ResumeLink className="link mt-4 inline-flex min-h-11 items-center font-semibold">See my full résumé</ResumeLink>
       </section>
 
-      <p data-section="playground" className={`${SECTION} text-lead`}>I also experiment in the <Link to="/playground" className="link">Test Kitchen</Link>.</p>
+      {SHOW_PLAYGROUND && <p data-section="playground" className={`${SECTION} text-lead`}>I also experiment in the <Link to="/playground" className="link">Test Kitchen</Link>.</p>}
     </PageContainer>
   )
 }

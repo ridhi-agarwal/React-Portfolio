@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import Fill from '../../components/Fill'
 import SkillGroups from '../../components/about/SkillGroups'
 import PageContainer from '../../components/layout/PageContainer'
-import { about, hobbies, site } from '../../lib/content'
+import { about, hobbies, site, SHOW_PLAYGROUND } from '../../lib/content'
 import RiseWords from '../../motion/RiseWords'
 import { useEffects } from '../../motion/useExplore'
 import Illustration from '../Illustration'
@@ -58,9 +58,9 @@ function ExploreAbout() {
         </ul>
       </Section>
 
-      <Section id="stations" same="outside" title="My stations">
+      <Section id="stations" same="outside" title={SHOW_PLAYGROUND ? 'My stations' : 'Outside work'}>
         {/* On phones, a row to swipe through. The padding leaves room for focus rings. */}
-        <ul role="list" className="-mx-6 mt-8 flex snap-x scroll-px-6 gap-4 overflow-x-auto overscroll-x-contain px-6 py-2 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-3">
+        <ul role="list" tabIndex={SHOW_PLAYGROUND ? undefined : 0} aria-label="Hobbies" className="-mx-6 mt-8 flex snap-x scroll-px-6 gap-4 overflow-x-auto overscroll-x-contain px-6 py-2 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-3">
           {hobbies.map((hobby) => (
             <li key={hobby.station} className="w-64 shrink-0 snap-start md:w-auto"><StationCard hobby={hobby} withStat /></li>
           ))}

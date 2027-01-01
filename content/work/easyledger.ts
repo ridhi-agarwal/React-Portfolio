@@ -15,8 +15,8 @@ export default {
   audience: 'Shopkeepers',
   timeline: '5–6 weeks',
   team: [
-    { name: 'Me', role: 'UX/UI designer', ingredient: 'lemon' },
-    { name: 'My father', role: 'runs the shop', ingredient: 'ginger' },
+    { name: 'Me', role: 'UX/UI designer' },
+    { name: 'My father', role: 'runs the shop' },
   ],
   problem: 'Ledger apps ask a busy shopkeeper to type, which is more work than paper.',
   constraints: ['It can’t be more work than paper', 'A shop runs on credit, not just cash', 'Android, in Hindi, English or Hinglish'],

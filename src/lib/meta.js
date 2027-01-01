@@ -1,6 +1,6 @@
 // The title, description and sharing details of every page.
 // The browser uses this on navigation, and scripts/site-plugin.js writes it into each page's HTML.
-import { about, experiments, featuredWork, findExperiment, findWork, site, work } from './content'
+import { about, experiments, featuredWork, findExperiment, findWork, SHOW_PLAYGROUND, site, work } from './content'
 import { FIRST_THUMBNAIL, PORTRAIT } from './imageSizes'
 
 export const ORIGIN = 'https://ridhiagarwal.cv'
@@ -27,6 +27,7 @@ export function metaFor(pathname) {
   const [, section, slug, ...rest] = path.split('/')
   if (path === '/') return page(path, '', `${site.positioningLine} ${site.shortBio}`)
   if (path === '/about') return page(path, 'About', `What ${site.name} does, where they’ve worked and what they do for fun.`)
+  if (section === 'playground' && !SHOW_PLAYGROUND) return NOT_FOUND
   if (path === '/playground') return page(path, 'The Test Kitchen', `Small design, dance, cooking and data experiments by ${site.name}.`)
   if (rest.length > 0) return NOT_FOUND
 
@@ -42,9 +43,9 @@ export function metaFor(pathname) {
 }
 
 export const allPaths = [
-  '/', '/about', '/playground',
+  '/', '/about',
   ...work.map(({ slug }) => `/work/${slug}`),
-  ...experiments.map(({ slug }) => `/playground/${slug}`),
+  ...(SHOW_PLAYGROUND ? ['/playground', ...experiments.map(({ slug }) => `/playground/${slug}`)] : []),
 ]
 
 // The first big picture on a page in Editorial, if the HTML should ask for it before the code has loaded.

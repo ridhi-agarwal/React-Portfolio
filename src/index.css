@@ -93,16 +93,6 @@ html:has(dialog[open]) {
   transform-origin: 50% 100%;
 }
 
-/* Ingredients fly out of a card's corner, once per hover. */
-@keyframes sprinkle {
-  0% { opacity: 0; transform: scale(0.4); }
-  35% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--fly-x), var(--fly-y)) rotate(var(--fly-turn)); }
-}
-[data-motion="full"] .group:is(:hover, :has(a:focus-visible)) .sprinkle {
-  animation: sprinkle var(--duration-slow) var(--easing-out);
-}
-
 /* Playground cards without a preview video. The class is only added in Explore. */
 @keyframes simmer {
   from { transform: rotate(-3deg) scale(1.03); }

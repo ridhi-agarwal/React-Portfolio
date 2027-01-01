@@ -28,7 +28,7 @@ export default {
   role: 'Self-started audit and redesign',
   audience: 'People booking home services',
   timeline: '[X weeks]',
-  team: [{ name: 'Me', role: 'audit and redesign', ingredient: 'lemon' }],
+  team: [{ name: 'Me', role: 'audit and redesign' }],
   problem: 'The cart was hard to get back to, and each service had its own checkout.',
   constraints: ['Not affiliated with Urban Company', 'People still need a way to check out one service', '[Another limit you worked within]'],
   decisions: [
