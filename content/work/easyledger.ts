@@ -106,9 +106,9 @@ export default {
     },
   ],
   outcomes: [
+    { value: '4 colours', label: 'so money in, money out, owed and owing never look alike' },
     { value: '[X sec]', label: 'to record a sale by voice, compared with his register' },
     { value: '[N of 5]', label: 'shopkeepers who recorded a credit sale without help' },
-    { value: '[X/5]', label: 'how easy they found it' },
   ],
   quote: { text: '[What your father said after trying it.]', author: 'My father', role: 'runs the shop' },
   learnings: [
