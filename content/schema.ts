@@ -33,7 +33,6 @@ export const siteSchema = z.strictObject({
   /** Words from positioningLine to highlight on the Editorial home page. */
   highlight: text,
   shortBio: text,
-  location: text,
   email: z.email(),
   socials: z.array(z.strictObject({ label: text, url })),
   resumeUrl: url,
